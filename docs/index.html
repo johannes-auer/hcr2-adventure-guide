@@ -425,7 +425,7 @@
             <option value="all" data-i18n="fAll">All vehicles</option>
             <option value="mastery" data-i18n="fMastery">Only with Mega Tank mastery</option>
             <option value="upgrade" data-i18n="fUpgrade">Only with upgradable tank / battery</option>
-            <option value="done" data-i18n="fDone">Only vehicles with finished setups</option>
+            <option value="done" data-i18n="fDone">Only vehicles with setups for all maps</option>
           </select>
         </div>
       </div>
@@ -536,7 +536,7 @@
         fuelTitle: 'Fuel per vehicle',
         fuelDesc: 'How many seconds a full tank lasts, without and with mastery. Some vehicles get the "Mega Tank" mastery, others have a tank you upgrade in 20 levels instead.',
         searchVehicle: 'Search vehicle', searchPh: 'e.g. Muscle Car', show: 'Show',
-        fAll: 'All vehicles', fMastery: 'Only with Mega Tank mastery', fUpgrade: 'Only with upgradable tank / battery', fDone: 'Only vehicles with finished setups',
+        fAll: 'All vehicles', fMastery: 'Only with Mega Tank mastery', fUpgrade: 'Only with upgradable tank / battery', fDone: 'Only vehicles with setups for all maps',
         caption: 'Fuel duration per vehicle in seconds',
         thVehicle: 'Vehicle', thBase: 'Without mastery', thBest: 'With mastery / max', thGain: 'Gain', thNote: 'Note',
         legBase: 'Base duration', legExtra: 'Extra from mastery or tank upgrades',
@@ -544,7 +544,8 @@
         footer: 'HCR2 Adventure Guide · fan project, not affiliated with Fingersoft',
         updated: d => `Data updated ${d}`, ofTotal: (a, b) => `${a} of ${b}`,
         regularMaps: n => `Regular maps (${n})`, specialMaps: n => `Special maps (${n})`,
-        groupRegular: 'Regular maps', groupSpecial: 'Special maps', groupDone: 'Setups recorded', groupWip: 'In progress',
+        groupRegular: 'Regular maps', groupSpecial: 'Special maps', groupDone: 'Setups for all maps', groupWip: 'In progress',
+        coverage: (a, b) => `Setups for ${a} of ${b} maps`,
         chipNew: 'New', chipSpecial: 'Special', chipSetups: n => `${n} setup${n === 1 ? '' : 's'}`,
         openInFinder: name => `Open ${name} in the Setup Finder`, deLabel: 'DE',
         recorded: '✓ Recorded setup', notRecorded: 'Not recorded yet', specialMap: 'Special map',
@@ -587,7 +588,7 @@
         fuelTitle: 'Sprit pro Fahrzeug',
         fuelDesc: 'Wie viele Sekunden ein voller Tank hält, ohne und mit Mastery. Manche Fahrzeuge bekommen die Mastery „Mega Tank“, andere haben stattdessen einen Tank, den man in 20 Stufen aufrüstet.',
         searchVehicle: 'Fahrzeug suchen', searchPh: 'z. B. Muscle Car', show: 'Anzeigen',
-        fAll: 'Alle Fahrzeuge', fMastery: 'Nur mit Mega-Tank-Mastery', fUpgrade: 'Nur mit aufrüstbarem Tank / Akku', fDone: 'Nur Fahrzeuge mit fertigen Setups',
+        fAll: 'Alle Fahrzeuge', fMastery: 'Nur mit Mega-Tank-Mastery', fUpgrade: 'Nur mit aufrüstbarem Tank / Akku', fDone: 'Nur Fahrzeuge mit Setups für alle Karten',
         caption: 'Spritdauer pro Fahrzeug in Sekunden',
         thVehicle: 'Fahrzeug', thBase: 'Ohne Mastery', thBest: 'Mit Mastery / max', thGain: 'Plus', thNote: 'Hinweis',
         legBase: 'Grunddauer', legExtra: 'Extra durch Mastery oder Tank-Upgrades',
@@ -595,7 +596,8 @@
         footer: 'HCR2 Adventure Guide · Fan-Projekt, nicht mit Fingersoft verbunden',
         updated: d => `Daten aktualisiert am ${d.split('-').reverse().join('.')}`, ofTotal: (a, b) => `${a} von ${b}`,
         regularMaps: n => `Normale Karten (${n})`, specialMaps: n => `Spezialkarten (${n})`,
-        groupRegular: 'Normale Karten', groupSpecial: 'Spezialkarten', groupDone: 'Setups vorhanden', groupWip: 'In Arbeit',
+        groupRegular: 'Normale Karten', groupSpecial: 'Spezialkarten', groupDone: 'Setups für alle Karten', groupWip: 'In Arbeit',
+        coverage: (a, b) => `Setups für ${a} von ${b} Karten`,
         chipNew: 'Neu', chipSpecial: 'Spezial', chipSetups: n => `${n} Setup${n === 1 ? '' : 's'}`,
         openInFinder: name => `${name} im Setup-Finder öffnen`, deLabel: 'EN',
         recorded: '✓ Setup vorhanden', notRecorded: 'Noch nicht erfasst', specialMap: 'Spezialkarte',
@@ -641,7 +643,9 @@
 
     const byId = (list, id) => list.find(x => x.id === id);
     const findSetup = (mapId, vehicleId) => appData.setups.find(s => s.mapId === mapId && s.vehicleId === vehicleId);
-    const isDone = v => v.status === 'done';
+    // A vehicle counts as done when it has a setup for every map.
+    const mapsCovered = v => new Set(appData.setups.filter(s => s.vehicleId === v.id).map(s => s.mapId)).size;
+    const isDone = v => mapsCovered(v) === appData.maps.length;
 
     /* ---- TABS + URL HASH ---- */
     // #setups, #maps, #fuel, or #setup/<mapId>/<vehicleId>
@@ -692,7 +696,7 @@
       $('progressBar').setAttribute('aria-valuemax', 100);
       if (appData.meta?.updated) $('updatedText').textContent = t('updated', appData.meta.updated);
       $('statusVehicles').innerHTML = appData.vehicles.map(v =>
-        `<span class="sveh ${isDone(v) ? 'done' : 'wip'}"><span class="dot"></span>${esc(v.name)}</span>`).join('');
+        `<span class="sveh ${isDone(v) ? 'done' : 'wip'}" title="${esc(t('coverage', mapsCovered(v), appData.maps.length))}"><span class="dot"></span>${esc(v.name)} ${mapsCovered(v)}/${appData.maps.length}</span>`).join('');
     }
 
     /* ---- MAP CARDS ---- */
@@ -774,7 +778,7 @@
       $('copyState').textContent = '';
 
       if (!entry) {
-        $('resultSummary').textContent = isDone(vehicle) ? t('noSetupDone', vehicle.name, mapName(map)) : t('noSetupWip', vehicle.name);
+        $('resultSummary').textContent = mapsCovered(vehicle) > 0 ? t('noSetupDone', vehicle.name, mapName(map)) : t('noSetupWip', vehicle.name);
         $('partsGrid').innerHTML = '';
         $('setupExtra').innerHTML = '';
         return;
