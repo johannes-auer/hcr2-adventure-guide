@@ -212,6 +212,14 @@
     .map-card .map-de{font-size:var(--text-xs);color:var(--color-text-faint);margin-top:-.4rem}
     .map-chip.special{background:var(--color-amber-soft);color:var(--color-amber)}
     .map-chip.new{background:var(--color-success-soft);color:var(--color-success)}
+    .setup-extra{display:grid;gap:.6rem;margin-top:.9rem}
+    .setup-extra:empty{display:none}
+    .variant{padding:.7rem .9rem;border-radius:var(--radius-md,10px);background:var(--color-surface-2);font-size:var(--text-sm)}
+    .variant strong{display:block;margin-bottom:.3rem}
+    .variant .chips{display:flex;flex-wrap:wrap;gap:.35rem}
+    .variant p{margin:.35rem 0 0;color:var(--color-text-muted)}
+    .setup-source{font-size:var(--text-xs);color:var(--color-text-muted)}
+    .setup-source a{color:var(--color-primary);text-decoration:underline}
     .badge.missing{background:var(--color-surface-2);color:var(--color-text-muted)}
     .share-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:var(--space-4);font-size:var(--text-xs);color:var(--color-text-muted)}
     .link-button{font-weight:700;color:var(--color-primary);text-decoration:underline;text-underline-offset:3px}
@@ -358,6 +366,7 @@
               <h3 class="result-title" id="resultTitle"></h3>
               <p class="result-summary" id="resultSummary"></p>
               <div class="parts-grid" id="partsGrid"></div>
+              <div class="setup-extra" id="setupExtra"></div>
               <div class="tip-box" id="tipBox">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
                 <div><strong data-i18n="fuelHeading">Fuel</strong><p id="tipText"></p></div>
@@ -483,6 +492,8 @@
         recorded: '✓ Recorded setup', notRecorded: 'Not recorded yet', specialMap: 'Special map',
         noSetupDone: (v, m) => `No setup for ${v} on ${m} yet.`, noSetupWip: v => `Setups for ${v} are still being worked on.`,
         setupFor: (label, v, m) => `${label} for ${v} on ${m}.`, setupWord: 'Setup', kangarooSetup: 'Kangaroo setup',
+        easierTitle: 'Easier variant', communityTitle: 'World-record setup from the community', confirmedBy: s => `Matches the world-record setup (${s}).`,
+        sourceLabel: 'Source:', unsure: 'Unconfirmed',
         fuelFixed: (v, s) => `${v}: a full tank lasts ${s} s.`,
         fuelMastery: (v, s, m, l) => `${v}: ${s} s per tank, ${m} s with the Mega Tank mastery (mastery ${l}).`,
         fuelUpgrade: (v, a, b) => `${v}: ${a} s at level 1, up to ${b} s at level 20.`,
@@ -523,6 +534,8 @@
         recorded: '✓ Setup vorhanden', notRecorded: 'Noch nicht erfasst', specialMap: 'Spezialkarte',
         noSetupDone: (v, m) => `Für ${v} auf ${m} gibt es noch kein Setup.`, noSetupWip: v => `Die Setups für ${v} sind noch in Arbeit.`,
         setupFor: (label, v, m) => `${label} für ${v} auf ${m}.`, setupWord: 'Setup', kangarooSetup: 'Kangaroo-Setup',
+        easierTitle: 'Einfachere Variante', communityTitle: 'Weltrekord-Setup aus der Community', confirmedBy: s => `Stimmt mit dem Weltrekord-Setup überein (${s}).`,
+        sourceLabel: 'Quelle:', unsure: 'Unsicher',
         fuelFixed: (v, s) => `${v}: Ein voller Tank hält ${s} s.`,
         fuelMastery: (v, s, m, l) => `${v}: ${s} s pro Tank, ${m} s mit der Mastery „Mega Tank“ (Mastery ${l}).`,
         fuelUpgrade: (v, a, b) => `${v}: ${a} s auf Stufe 1, bis zu ${b} s auf Stufe 20.`,
@@ -696,10 +709,12 @@
       if (!entry) {
         $('resultSummary').textContent = isDone(vehicle) ? t('noSetupDone', vehicle.name, mapName(map)) : t('noSetupWip', vehicle.name);
         $('partsGrid').innerHTML = '';
+        $('setupExtra').innerHTML = '';
         return;
       }
       const label = entry.name === 'Kangaroo' ? t('kangarooSetup') : entry.name ? `${entry.name} setup` : t('setupWord');
-      $('resultSummary').textContent = t('setupFor', label, vehicle.name, mapName(map)) + (entry.note ? ' ' + entry.note : '');
+      const noteText = o => (lang === 'de' && o.noteDe) || o.note || '';
+      $('resultSummary').textContent = t('setupFor', label, vehicle.name, mapName(map)) + (noteText(entry) ? ' ' + noteText(entry) : '');
       $('partsGrid').innerHTML = entry.parts.map((name, i) => {
         const p = appData.parts.find(x => x.name === name) || { name, description: '', rarity: '' };
         return `<article class="part-card">
@@ -707,6 +722,23 @@
             <p class="part-reason">${esc(partDesc(p))}${p.rarity ? ` (${esc(lang === 'de' ? ({Common:'Gewöhnlich',Rare:'Selten',Epic:'Episch',Legendary:'Legendär',Mythic:'Mythisch'}[p.rarity] || p.rarity) : p.rarity)})` : ''}</p>
           </article>`;
       }).join('');
+      $('setupExtra').innerHTML = setupExtraHtml(entry, noteText);
+      if (entry.unsure) $('badges').insertAdjacentHTML('beforeend', `<span class="badge wip-badge">${t('unsure')}</span>`);
+    }
+    function setupExtraHtml(entry, noteText) {
+      const srcInfo = id => (appData.setupSources || {})[id];
+      const srcName = id => { const s = srcInfo(id); return s ? ((lang === 'de' && s.labelDe) || s.label) : id; };
+      const srcLink = id => { const s = srcInfo(id); if (!s) return ''; const n = esc(srcName(id)); return s.url ? `<a href="${esc(s.url)}" rel="noopener">${n}</a>` : n; };
+      const chips = parts => parts.map(n => `<span class="badge">${esc(partName(appData.parts.find(x => x.name === n) || { name: n }))}</span>`).join('');
+      const variant = (title, v) => `<div class="variant"><strong>${esc(title)}</strong><div class="chips">${chips(v.parts)}</div>${noteText(v) ? `<p>${esc(noteText(v))}</p>` : ''}</div>`;
+      let html = '';
+      if (entry.easier) html += variant(t('easierTitle'), entry.easier);
+      if (entry.community) html += variant(t('communityTitle'), entry.community);
+      const src = [];
+      if (entry.src) src.push(srcLink(entry.src));
+      if (entry.community) src.push(srcLink('zorro'));
+      if (src.length) html += `<p class="setup-source">${t('sourceLabel')} ${src.join(' · ')}${entry.confirmedBy ? ' · ' + esc(t('confirmedBy', srcName(entry.confirmedBy))) : ''}</p>`;
+      return html;
     }
     mapSelectEl.addEventListener('change', () => showResult());
     vehicleSelectEl.addEventListener('change', () => showResult());
