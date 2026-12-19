@@ -4,6 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HCR2 Adventure Guide</title>
+  <meta name="description" content="Hill Climb Racing 2 adventure guide: tuning setups per map and vehicle, all adventure maps and a fuel table for every vehicle.">
+  <meta property="og:title" content="HCR2 Adventure Guide">
+  <meta property="og:description" content="Tuning setups per map and vehicle, all adventure maps and fuel durations for every vehicle.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0e0e0c">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23152a2d'/%3E%3Cpath d='M9 43.5 23.5 20.5 33.5 34.5 45.5 16.5 55 43.5' fill='none' stroke='%234fa8b0' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@500,700,800&display=swap" rel="stylesheet">
   <style>
@@ -63,7 +69,8 @@
     .pill-link{display:inline-flex;align-items:center;gap:.4rem;min-height:40px;padding:.6rem .95rem;border-radius:var(--radius-full);border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent);background:color-mix(in srgb,var(--color-surface) 88%, transparent);font-size:var(--text-sm);font-weight:700;transition:background var(--transition),border-color var(--transition)}
     .pill-link:hover{background:var(--color-surface-offset);border-color:color-mix(in srgb,var(--color-primary) 30%, transparent)}
     .theme-toggle{min-width:40px;min-height:40px;padding:.6rem;display:grid;place-items:center;border-radius:var(--radius-full);border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent);background:color-mix(in srgb,var(--color-surface) 88%, transparent);transition:background var(--transition)}
-    .theme-toggle:hover{background:var(--color-surface-offset)}
+    .theme-toggle:hover,.lang-toggle:hover{background:var(--color-surface-offset)}
+    .lang-toggle{min-width:40px;min-height:40px;padding:.4rem .7rem;border-radius:var(--radius-full);border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent);background:color-mix(in srgb,var(--color-surface) 88%, transparent);font-size:var(--text-xs);font-weight:800;letter-spacing:.04em;transition:background var(--transition)}
 
     /* STATUS BANNER */
     .status-banner{background:linear-gradient(135deg,color-mix(in srgb,var(--color-primary) 6%, var(--color-surface)),color-mix(in srgb,var(--color-primary) 3%, var(--color-bg)));border-bottom:1px solid color-mix(in srgb,var(--color-primary) 15%, transparent);padding:.65rem 0}
@@ -173,169 +180,254 @@
     }
     @media(max-width:640px){
       .hero h1{font-size:clamp(2rem,8vw,2.8rem)}
-      .parts-grid,.stat-grid{grid-template-columns:1fr}
+      .parts-grid{grid-template-columns:1fr}
+      .stat{padding:.6rem}
       .btn-row,.hero-actions{flex-direction:column}
       .button,.pill-link{width:100%;justify-content:center}
       .status-inner{flex-direction:column;align-items:flex-start}
       .container{width:min(var(--max),calc(100% - 1.25rem))}
     }
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+    /* TABS */
+    .tabs{display:flex;gap:.35rem;padding:.3rem;border-radius:var(--radius-full);background:color-mix(in srgb,var(--color-surface) 88%, transparent);border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent)}
+    .tab{min-height:36px;padding:.45rem .95rem;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:700;color:var(--color-text-muted);transition:background var(--transition),color var(--transition)}
+    .tab:hover{color:var(--color-text)}
+    .tab[aria-selected="true"]{background:var(--color-primary);color:var(--color-text-inverse)}
+    [hidden]{display:none!important}
+
+    /* PROGRESS (replaces the long status banner) */
+    .progress-wrap{margin-top:var(--space-5)}
+    .progress-head{display:flex;justify-content:space-between;font-size:var(--text-sm);margin-bottom:.4rem}
+    .progress-head span{color:var(--color-text-muted)}
+    .progress{height:10px;border-radius:999px;background:var(--color-surface-offset);overflow:hidden}
+    .progress > div{height:100%;background:var(--color-success);border-radius:999px}
+    details.vehicle-status{margin-top:.8rem;font-size:var(--text-sm)}
+    details.vehicle-status summary{cursor:pointer;color:var(--color-text-muted);font-weight:700}
+    .status-vehicles{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+
+    /* MAP GROUPS */
+    .map-group-title{font-family:var(--font-display);font-size:var(--text-lg);font-weight:800;margin:var(--space-6) 0 var(--space-3)}
+    .map-group-title:first-child{margin-top:0}
+    .map-card .map-de{font-size:var(--text-xs);color:var(--color-text-faint);margin-top:-.4rem}
+    .map-chip.special{background:var(--color-amber-soft);color:var(--color-amber)}
+    .map-chip.new{background:var(--color-success-soft);color:var(--color-success)}
+    .badge.missing{background:var(--color-surface-2);color:var(--color-text-muted)}
+    .share-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:var(--space-4);font-size:var(--text-xs);color:var(--color-text-muted)}
+    .link-button{font-weight:700;color:var(--color-primary);text-decoration:underline;text-underline-offset:3px}
+    optgroup{font-weight:700}
+
+    /* FUEL TABLE */
+    .fuel-tools{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-bottom:var(--space-4)}
+    .fuel-tools .field{margin:0;min-width:220px}
+    input[type="search"]{width:100%;min-height:44px;padding:.7rem 1rem;border-radius:var(--radius-md);border:1px solid var(--color-border);background:var(--color-surface-2)}
+    .fuel-tools select{min-height:44px}
+    .table-wrap{overflow-x:auto;border-radius:var(--radius-xl);border:1px solid color-mix(in srgb,var(--color-text) 8%, transparent);background:var(--color-surface);box-shadow:var(--shadow-md)}
+    table.fuel{width:100%;border-collapse:collapse;font-size:var(--text-sm);min-width:640px}
+    table.fuel th,table.fuel td{padding:.7rem 1rem;text-align:left;border-bottom:1px solid var(--color-divider);vertical-align:middle}
+    table.fuel tbody tr:last-child td{border-bottom:0}
+    table.fuel tbody tr:hover{background:var(--color-surface-2)}
+    table.fuel thead th{font-size:var(--text-xs);text-transform:uppercase;letter-spacing:.05em;color:var(--color-text-muted);background:var(--color-surface-2)}
+    table.fuel tbody th{font-weight:700}
+    table.fuel th button{font-weight:800;text-transform:inherit;letter-spacing:inherit;display:inline-flex;gap:.3rem;align-items:center}
+    table.fuel th[aria-sort="ascending"] button::after{content:"▲";font-size:.6rem}
+    table.fuel th[aria-sort="descending"] button::after{content:"▼";font-size:.6rem}
+    td.num{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+    td.num small{font-weight:500;color:var(--color-text-faint)}
+    .gain{color:var(--color-success);font-weight:700}
+    .fuel-bar{height:8px;border-radius:999px;background:var(--color-surface-offset);min-width:120px;position:relative;overflow:hidden}
+    .fuel-bar span{position:absolute;inset:0 auto 0 0;border-radius:999px}
+    .fuel-bar .base{background:var(--color-primary)}
+    .fuel-bar .extra{background:var(--color-success);opacity:.75}
+    .kind{display:inline-block;padding:.2rem .55rem;border-radius:999px;font-size:var(--text-xs);font-weight:700;background:var(--color-surface-2);white-space:nowrap}
+    .kind.mastery{background:var(--color-success-soft);color:var(--color-success)}
+    .kind.upgrade,.kind.battery{background:var(--color-blue-soft);color:var(--color-blue)}
+    .fuel-legend{display:flex;flex-wrap:wrap;gap:1rem;margin-top:var(--space-4);font-size:var(--text-xs);color:var(--color-text-muted)}
+    .fuel-legend i{display:inline-block;width:12px;height:8px;border-radius:4px;margin-right:.35rem;vertical-align:middle}
+    .source-note{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-4)}
+    .source-note a{color:var(--color-primary);text-decoration:underline}
+    @media(max-width:720px){.nav{flex-wrap:wrap}.tabs{order:3;width:100%;justify-content:space-between}.tab{flex:1;padding-inline:.4rem}}
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <header class="site-header">
     <nav class="container nav" aria-label="Main navigation">
       <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HCR2 Guide Logo">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M9 43.5 23.5 20.5 33.5 34.5 45.5 16.5 55 43.5" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
           <circle cx="20" cy="47" r="5.5" stroke="currentColor" stroke-width="3.5"/>
           <circle cx="46" cy="47" r="5.5" stroke="currentColor" stroke-width="3.5"/>
         </svg>
         <div class="brand-copy">
           <strong>HCR2 Adventure Guide</strong>
-          <span>Setup finder for adventure runs</span>
+          <span data-i18n="tagline">Setup finder for adventure runs</span>
         </div>
       </div>
+      <div class="tabs" role="tablist" aria-label="Sections">
+        <button class="tab" role="tab" id="tab-setups" aria-controls="panel-setups" data-tab="setups" type="button" data-i18n="tabSetups">Setups</button>
+        <button class="tab" role="tab" id="tab-maps" aria-controls="panel-maps" data-tab="maps" type="button" data-i18n="tabMaps">Maps</button>
+        <button class="tab" role="tab" id="tab-fuel" aria-controls="panel-fuel" data-tab="fuel" type="button" data-i18n="tabFuel">Fuel</button>
+      </div>
       <div class="nav-actions">
-        <a class="pill-link" href="#setup-tool">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-          Setup Finder
-        </a>
-        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-        </button>
+        <button class="lang-toggle" type="button" data-lang-toggle aria-label="Sprache: Deutsch">DE</button>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"></button>
       </div>
     </nav>
   </header>
 
-  <!-- STATUS BANNER -->
-  <div class="status-banner">
-    <div class="container status-inner">
-      <span class="status-label">Setup Status</span>
-      <div class="status-vehicles" id="statusVehicles">
-        <!-- filled by JS -->
-      </div>
-    </div>
-  </div>
-
   <main id="main">
 
-    <!-- HERO -->
-    <section class="hero container" aria-label="Introduction">
-      <div class="hero-grid">
-        <div>
-          <span class="eyebrow">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            Hill Climb Racing 2 · Adventure
-          </span>
-          <h1>Find the perfect setup for your 10k run.</h1>
-          <p class="hero-desc">Pick your map and vehicle — get the ideal tuning parts instantly. Every combination is backed by real data from the official HCR2 wiki.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#setup-tool">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-              Open Setup Finder
-            </a>
-            <a class="button secondary" href="#maps">View all Maps</a>
+    <!-- SETUPS TAB -->
+    <div id="panel-setups" role="tabpanel" aria-labelledby="tab-setups">
+      <section class="hero container" aria-label="Introduction">
+        <div class="hero-grid">
+          <div>
+            <span class="eyebrow">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span data-i18n="eyebrow">Hill Climb Racing 2 · Adventure</span>
+            </span>
+            <h1 data-i18n="heroTitle">Find the right setup for your 10k run.</h1>
+            <p class="hero-desc" data-i18n="heroDesc">Pick a map and a vehicle and get the tuning parts that worked in practice. Setups come from real runs. Maps, vehicles, tuning parts and fuel values are checked against the HCR2 wiki.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="#setup-tool">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+                <span data-i18n="openFinder">Open Setup Finder</span>
+              </a>
+              <a class="button secondary" href="#fuel" data-i18n="fuelTableBtn">Fuel table</a>
+            </div>
           </div>
+
+          <aside class="hero-aside" aria-label="Quick stats">
+            <div class="aside-head">
+              <h2 data-i18n="guideStatus">Guide Status</h2>
+              <p class="aside-sub" id="updatedText">Loaded from <code>data.json</code></p>
+            </div>
+            <div class="stat-grid">
+              <div class="stat"><strong id="statMaps">—</strong><span data-i18n="statMaps">Maps</span></div>
+              <div class="stat"><strong id="statVehicles">—</strong><span data-i18n="statVehicles">Vehicles</span></div>
+              <div class="stat"><strong id="statSetups">—</strong><span data-i18n="statSetups">Setups</span></div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-head"><strong data-i18n="vehiclesDone">Vehicles done</strong><span id="progressText">—</span></div>
+              <div class="progress" role="progressbar" aria-labelledby="progressText" id="progressBar"><div style="width:0"></div></div>
+              <details class="vehicle-status">
+                <summary data-i18n="showStatus">Show status per vehicle</summary>
+                <div class="status-vehicles" id="statusVehicles"></div>
+              </details>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <hr class="divider">
+
+      <section class="section container" id="setup-tool" aria-labelledby="finderHeading">
+        <div class="section-hd">
+          <h2 id="finderHeading" data-i18n="finderTitle">Setup Finder</h2>
+          <p data-i18n="finderDesc">The result updates as soon as you change the map or the vehicle.</p>
         </div>
 
-        <aside class="hero-aside" aria-label="Quick stats">
-          <div class="aside-head">
-            <h2>Guide Status</h2>
-            <p class="aside-sub">Live data from your <code>data.json</code></p>
-          </div>
-          <div class="stat-grid">
-            <div class="stat"><strong id="statMaps">—</strong><span>Maps</span></div>
-            <div class="stat"><strong id="statVehicles">—</strong><span>Vehicles</span></div>
-            <div class="stat"><strong id="statSetups">—</strong><span>Setups</span></div>
-          </div>
-          <div class="aside-features">
-            <div class="aside-feat">
-              <div class="feat-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-              </div>
-              <span>4 vehicles fully configured — rest in progress</span>
+        <div class="dashboard-grid">
+          <form class="panel" aria-labelledby="finderFormTitle" id="finderForm">
+            <h3 id="finderFormTitle" data-i18n="yourSelection">Your Selection</h3>
+            <div class="field">
+              <label for="mapSelect" data-i18n="labelMap">Adventure Map</label>
+              <select id="mapSelect"></select>
             </div>
-            <div class="aside-feat">
-              <div class="feat-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
-              </div>
-              <span>Powered by <code>data.json</code> — fully editable</span>
+            <div class="field">
+              <label for="vehicleSelect" data-i18n="labelVehicle">Vehicle</label>
+              <select id="vehicleSelect"></select>
             </div>
-            <div class="aside-feat">
-              <div class="feat-icon">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            <div class="btn-row">
+              <button class="button secondary" id="randomBtn" type="button">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                <span data-i18n="random">Random recorded setup</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="result-card" aria-live="polite" id="resultCard">
+            <div class="empty-state" id="emptyState">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              <p data-i18n="loading">Loading data…</p>
+            </div>
+            <div id="resultContent" hidden>
+              <div class="badges" id="badges"></div>
+              <h3 class="result-title" id="resultTitle"></h3>
+              <p class="result-summary" id="resultSummary"></p>
+              <div class="parts-grid" id="partsGrid"></div>
+              <div class="tip-box" id="tipBox">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                <div><strong data-i18n="fuelHeading">Fuel</strong><p id="tipText"></p></div>
               </div>
-              <span>Random combo button for fast testing</span>
+              <div class="share-row">
+                <span data-i18n="linkLabel">Link to this setup:</span>
+                <button class="link-button" type="button" id="copyLink" data-i18n="copyLink">Copy link</button>
+                <span id="copyState" aria-live="polite"></span>
+              </div>
             </div>
           </div>
-        </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- MAPS TAB -->
+    <section id="panel-maps" role="tabpanel" aria-labelledby="tab-maps" class="section container" hidden>
+      <div class="section-hd">
+        <h2 data-i18n="mapsTitle">Adventure Maps</h2>
+        <p data-i18n="mapsDesc">All regular and special maps from the HCR2 wiki. Click a map to open it in the Setup Finder.</p>
       </div>
+      <div id="mapCards"></div>
     </section>
 
-    <hr class="divider">
-
-    <!-- MAPS OVERVIEW -->
-    <section class="section container" id="maps" aria-labelledby="mapsHeading">
+    <!-- FUEL TAB -->
+    <section id="panel-fuel" role="tabpanel" aria-labelledby="tab-fuel" class="section container" hidden>
       <div class="section-hd">
-        <h2 id="mapsHeading">Adventure Maps</h2>
-        <p>Every available map loaded from your data. Click a map to prefill the setup finder.</p>
+        <h2 data-i18n="fuelTitle">Fuel per vehicle</h2>
+        <p data-i18n="fuelDesc">How many seconds a full tank lasts, without and with mastery. Some vehicles get the "Mega Tank" mastery, others have a tank you upgrade in 20 levels instead.</p>
       </div>
-      <div class="map-grid" id="mapCards"></div>
-    </section>
-
-    <hr class="divider">
-
-    <!-- SETUP FINDER -->
-    <section class="section container" id="setup-tool" aria-labelledby="finderHeading">
-      <div class="section-hd">
-        <h2 id="finderHeading">Setup Finder</h2>
-        <p>Select a map and vehicle to see the recommended tuning parts for your adventure run.</p>
-      </div>
-
-      <div class="dashboard-grid">
-        <div class="panel" role="form" aria-labelledby="finderFormTitle">
-          <h3 id="finderFormTitle">Your Selection</h3>
-          <div class="field">
-            <label for="mapSelect">Adventure Map</label>
-            <select id="mapSelect" aria-label="Select map"></select>
-          </div>
-          <div class="field">
-            <label for="vehicleSelect">Vehicle</label>
-            <select id="vehicleSelect" aria-label="Select vehicle"></select>
-          </div>
-          <div class="btn-row">
-            <button class="button primary" id="showBtn" type="button">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-              Show Setup
-            </button>
-            <button class="button secondary" id="randomBtn" type="button">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-              Random
-            </button>
-          </div>
+      <div class="fuel-tools">
+        <div class="field">
+          <label for="fuelSearch" data-i18n="searchVehicle">Search vehicle</label>
+          <input type="search" id="fuelSearch" placeholder="e.g. Muscle Car" data-i18n-placeholder="searchPh" autocomplete="off">
         </div>
-
-        <div class="result-card" aria-live="polite" id="resultCard">
-          <div class="empty-state" id="emptyState">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <p>Select a map and vehicle, then click <strong>Show Setup</strong>.</p>
-          </div>
-          <div id="resultContent" style="display:none">
-            <div class="badges" id="badges"></div>
-            <h3 class="result-title" id="resultTitle"></h3>
-            <p class="result-summary" id="resultSummary"></p>
-            <div id="wipNotice"></div>
-            <div class="parts-grid" id="partsGrid"></div>
-            <div class="tip-box" id="tipBox">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-              <div><strong>Tip</strong><p id="tipText"></p></div>
-            </div>
-          </div>
+        <div class="field">
+          <label for="fuelFilter" data-i18n="show">Show</label>
+          <select id="fuelFilter">
+            <option value="all" data-i18n="fAll">All vehicles</option>
+            <option value="mastery" data-i18n="fMastery">Only with Mega Tank mastery</option>
+            <option value="upgrade" data-i18n="fUpgrade">Only with upgradable tank / battery</option>
+            <option value="done" data-i18n="fDone">Only vehicles with finished setups</option>
+          </select>
         </div>
       </div>
+      <div class="table-wrap">
+        <table class="fuel">
+          <caption class="skip-link" data-i18n="caption">Fuel duration per vehicle in seconds</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-sort="name"><button type="button" data-i18n="thVehicle">Vehicle</button></th>
+              <th scope="col" data-sort="base"><button type="button" data-i18n="thBase">Without mastery</button></th>
+              <th scope="col" data-sort="best"><button type="button" data-i18n="thBest">With mastery / max</button></th>
+              <th scope="col" data-sort="gain"><button type="button" data-i18n="thGain">Gain</button></th>
+              <th scope="col" data-i18n="thNote">Note</th>
+              <th scope="col" aria-label="Bar chart"></th>
+            </tr>
+          </thead>
+          <tbody id="fuelBody"></tbody>
+        </table>
+      </div>
+      <div class="fuel-legend" aria-hidden="true">
+        <span><i style="background:var(--color-primary)"></i><span data-i18n="legBase">Base duration</span></span>
+        <span><i style="background:var(--color-success);opacity:.75"></i><span data-i18n="legExtra">Extra from mastery or tank upgrades</span></span>
+      </div>
+      <p class="source-note" data-i18n-html="sourceNote">
+        Values: full tank, no Afterburner (triples fuel use while accelerating) and no Thrusters.
+        Tank size is always seconds × 5. Source: <a href="https://hillclimbracing2.fandom.com/wiki/Fuel" rel="noopener">HCR2 wiki, Fuel</a>.
+        The German wiki page <a href="https://hillclimbracing2.fandom.com/de/wiki/Benzin" rel="noopener">Benzin</a> has older values for some vehicles.
+      </p>
     </section>
 
   </main>
@@ -343,75 +435,207 @@
   <footer>
     <div class="container footer-inner">
       <div class="footer-info">
-        <svg width="18" height="18" viewBox="0 0 64 64" fill="none"><path d="M9 43.5 23.5 20.5 33.5 34.5 45.5 16.5 55 43.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="47" r="5.5" stroke="currentColor" stroke-width="3"/><circle cx="46" cy="47" r="5.5" stroke="currentColor" stroke-width="3"/></svg>
-        <span>HCR2 Adventure Guide</span>
+        <svg width="18" height="18" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M9 43.5 23.5 20.5 33.5 34.5 45.5 16.5 55 43.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="47" r="5.5" stroke="currentColor" stroke-width="3"/><circle cx="46" cy="47" r="5.5" stroke="currentColor" stroke-width="3"/></svg>
+        <span data-i18n="footer">HCR2 Adventure Guide · fan project, not affiliated with Fingersoft</span>
       </div>
       <span>© Auer Johannes</span>
     </div>
   </footer>
 
   <script>
-    const DONE_VEHICLES = ['muscle-car','stocker','offroader','rock-bouncer'];
-
     let appData = null;
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const mapSelectEl = $('mapSelect');
+    const vehicleSelectEl = $('vehicleSelect');
+    const NEW_MAPS = ['the-great-below', 'arena-gauntlet'];
 
-    const mapSelectEl = document.getElementById('mapSelect');
-    const vehicleSelectEl = document.getElementById('vehicleSelect');
-    const mapCardsEl = document.getElementById('mapCards');
-    const emptyState = document.getElementById('emptyState');
-    const resultContent = document.getElementById('resultContent');
-    const statusVehicles = document.getElementById('statusVehicles');
+    /* ---- LANGUAGE (EN / DE) ---- */
+    const I18N = {
+      en: {
+        skip: 'Skip to content', tagline: 'Setup finder for adventure runs',
+        tabSetups: 'Setups', tabMaps: 'Maps', tabFuel: 'Fuel',
+        eyebrow: 'Hill Climb Racing 2 · Adventure',
+        heroTitle: 'Find the right setup for your 10k run.',
+        heroDesc: 'Pick a map and a vehicle and get the tuning parts that worked in practice. Setups come from real runs. Maps, vehicles, tuning parts and fuel values are checked against the HCR2 wiki.',
+        openFinder: 'Open Setup Finder', fuelTableBtn: 'Fuel table',
+        guideStatus: 'Guide Status', statMaps: 'Maps', statVehicles: 'Vehicles', statSetups: 'Setups',
+        vehiclesDone: 'Vehicles done', showStatus: 'Show status per vehicle',
+        finderTitle: 'Setup Finder', finderDesc: 'The result updates as soon as you change the map or the vehicle.',
+        yourSelection: 'Your Selection', labelMap: 'Adventure Map', labelVehicle: 'Vehicle',
+        random: 'Random recorded setup', loading: 'Loading data…', fuelHeading: 'Fuel',
+        linkLabel: 'Link to this setup:', copyLink: 'Copy link', copied: 'Copied.',
+        mapsTitle: 'Adventure Maps', mapsDesc: 'All regular and special maps from the HCR2 wiki. Click a map to open it in the Setup Finder.',
+        fuelTitle: 'Fuel per vehicle',
+        fuelDesc: 'How many seconds a full tank lasts, without and with mastery. Some vehicles get the "Mega Tank" mastery, others have a tank you upgrade in 20 levels instead.',
+        searchVehicle: 'Search vehicle', searchPh: 'e.g. Muscle Car', show: 'Show',
+        fAll: 'All vehicles', fMastery: 'Only with Mega Tank mastery', fUpgrade: 'Only with upgradable tank / battery', fDone: 'Only vehicles with finished setups',
+        caption: 'Fuel duration per vehicle in seconds',
+        thVehicle: 'Vehicle', thBase: 'Without mastery', thBest: 'With mastery / max', thGain: 'Gain', thNote: 'Note',
+        legBase: 'Base duration', legExtra: 'Extra from mastery or tank upgrades',
+        sourceNote: 'Values: full tank, no Afterburner (triples fuel use while accelerating) and no Thrusters. Tank size is always seconds × 5. Source: <a href="https://hillclimbracing2.fandom.com/wiki/Fuel" rel="noopener">HCR2 wiki, Fuel</a>. The German wiki page <a href="https://hillclimbracing2.fandom.com/de/wiki/Benzin" rel="noopener">Benzin</a> has older values for some vehicles.',
+        footer: 'HCR2 Adventure Guide · fan project, not affiliated with Fingersoft',
+        updated: d => `Data updated ${d}`, ofTotal: (a, b) => `${a} of ${b}`,
+        regularMaps: n => `Regular maps (${n})`, specialMaps: n => `Special maps (${n})`,
+        groupRegular: 'Regular maps', groupSpecial: 'Special maps', groupDone: 'Setups recorded', groupWip: 'In progress',
+        chipNew: 'New', chipSpecial: 'Special', chipSetups: n => `${n} setup${n === 1 ? '' : 's'}`,
+        openInFinder: name => `Open ${name} in the Setup Finder`, deLabel: 'DE',
+        recorded: '✓ Recorded setup', notRecorded: 'Not recorded yet', specialMap: 'Special map',
+        noSetupDone: (v, m) => `No setup for ${v} on ${m} yet.`, noSetupWip: v => `Setups for ${v} are still being worked on.`,
+        setupFor: (label, v, m) => `${label} for ${v} on ${m}.`, setupWord: 'Setup', kangarooSetup: 'Kangaroo setup',
+        fuelFixed: (v, s) => `${v}: a full tank lasts ${s} s.`,
+        fuelMastery: (v, s, m, l) => `${v}: ${s} s per tank, ${m} s with the Mega Tank mastery (mastery ${l}).`,
+        fuelUpgrade: (v, a, b) => `${v}: ${a} s at level 1, up to ${b} s at level 20.`,
+        fuelUnknown: v => `${v}: no fuel data in the wiki yet.`,
+        kFixed: 'Fixed tank', kMastery: l => `Mega Tank at mastery ${l}`, kUpgrade: 'Upgradable tank, level 1 to 20', kBattery: 'Battery, level 1 to 20', kUnknown: 'No wiki data yet',
+        same: 'same', noMatch: 'No vehicle matches.',
+        loadError: msg => `<strong>data.json could not be loaded.</strong> ${msg}. Open the page through a web server, not as a file.`,
+        themeTo: t => `Switch to ${t === 'dark' ? 'light' : 'dark'} mode`, langTo: 'Sprache: Deutsch',
+      },
+      de: {
+        skip: 'Zum Inhalt springen', tagline: 'Setup-Finder für Abenteuer-Läufe',
+        tabSetups: 'Setups', tabMaps: 'Karten', tabFuel: 'Sprit',
+        eyebrow: 'Hill Climb Racing 2 · Abenteuer',
+        heroTitle: 'Finde das richtige Setup für deinen 10k-Lauf.',
+        heroDesc: 'Wähle Karte und Fahrzeug und sieh, welche Tuning-Teile sich in der Praxis bewährt haben. Die Setups stammen aus echten Läufen. Karten, Fahrzeuge, Tuning-Teile und Spritwerte sind mit dem HCR2-Wiki abgeglichen.',
+        openFinder: 'Setup-Finder öffnen', fuelTableBtn: 'Sprit-Tabelle',
+        guideStatus: 'Guide-Status', statMaps: 'Karten', statVehicles: 'Fahrzeuge', statSetups: 'Setups',
+        vehiclesDone: 'Fahrzeuge fertig', showStatus: 'Status pro Fahrzeug anzeigen',
+        finderTitle: 'Setup-Finder', finderDesc: 'Das Ergebnis ändert sich sofort, wenn du Karte oder Fahrzeug wechselst.',
+        yourSelection: 'Deine Auswahl', labelMap: 'Abenteuer-Karte', labelVehicle: 'Fahrzeug',
+        random: 'Zufälliges Setup', loading: 'Daten werden geladen…', fuelHeading: 'Sprit',
+        linkLabel: 'Link zu diesem Setup:', copyLink: 'Link kopieren', copied: 'Kopiert.',
+        mapsTitle: 'Abenteuer-Karten', mapsDesc: 'Alle normalen und Spezialkarten laut HCR2-Wiki. Klick auf eine Karte öffnet sie im Setup-Finder.',
+        fuelTitle: 'Sprit pro Fahrzeug',
+        fuelDesc: 'Wie viele Sekunden ein voller Tank hält, ohne und mit Mastery. Manche Fahrzeuge bekommen die Mastery „Mega Tank“, andere haben stattdessen einen Tank, den man in 20 Stufen aufrüstet.',
+        searchVehicle: 'Fahrzeug suchen', searchPh: 'z. B. Muscle Car', show: 'Anzeigen',
+        fAll: 'Alle Fahrzeuge', fMastery: 'Nur mit Mega-Tank-Mastery', fUpgrade: 'Nur mit aufrüstbarem Tank / Akku', fDone: 'Nur Fahrzeuge mit fertigen Setups',
+        caption: 'Spritdauer pro Fahrzeug in Sekunden',
+        thVehicle: 'Fahrzeug', thBase: 'Ohne Mastery', thBest: 'Mit Mastery / max', thGain: 'Plus', thNote: 'Hinweis',
+        legBase: 'Grunddauer', legExtra: 'Extra durch Mastery oder Tank-Upgrades',
+        sourceNote: 'Werte: voller Tank, ohne Nachbrenner (verdreifacht den Verbrauch beim Gasgeben) und ohne Schubdüsen. Tankgröße ist immer Sekunden × 5. Quelle: <a href="https://hillclimbracing2.fandom.com/wiki/Fuel" rel="noopener">HCR2-Wiki, Fuel</a>. Die deutsche Wiki-Seite <a href="https://hillclimbracing2.fandom.com/de/wiki/Benzin" rel="noopener">Benzin</a> hat für manche Fahrzeuge ältere Werte.',
+        footer: 'HCR2 Adventure Guide · Fan-Projekt, nicht mit Fingersoft verbunden',
+        updated: d => `Daten aktualisiert am ${d.split('-').reverse().join('.')}`, ofTotal: (a, b) => `${a} von ${b}`,
+        regularMaps: n => `Normale Karten (${n})`, specialMaps: n => `Spezialkarten (${n})`,
+        groupRegular: 'Normale Karten', groupSpecial: 'Spezialkarten', groupDone: 'Setups vorhanden', groupWip: 'In Arbeit',
+        chipNew: 'Neu', chipSpecial: 'Spezial', chipSetups: n => `${n} Setup${n === 1 ? '' : 's'}`,
+        openInFinder: name => `${name} im Setup-Finder öffnen`, deLabel: 'EN',
+        recorded: '✓ Setup vorhanden', notRecorded: 'Noch nicht erfasst', specialMap: 'Spezialkarte',
+        noSetupDone: (v, m) => `Für ${v} auf ${m} gibt es noch kein Setup.`, noSetupWip: v => `Die Setups für ${v} sind noch in Arbeit.`,
+        setupFor: (label, v, m) => `${label} für ${v} auf ${m}.`, setupWord: 'Setup', kangarooSetup: 'Kangaroo-Setup',
+        fuelFixed: (v, s) => `${v}: Ein voller Tank hält ${s} s.`,
+        fuelMastery: (v, s, m, l) => `${v}: ${s} s pro Tank, ${m} s mit der Mastery „Mega Tank“ (Mastery ${l}).`,
+        fuelUpgrade: (v, a, b) => `${v}: ${a} s auf Stufe 1, bis zu ${b} s auf Stufe 20.`,
+        fuelUnknown: v => `${v}: Im Wiki gibt es noch keine Spritwerte.`,
+        kFixed: 'Fester Tank', kMastery: l => `Mega Tank ab Mastery ${l}`, kUpgrade: 'Aufrüstbarer Tank, Stufe 1 bis 20', kBattery: 'Akku, Stufe 1 bis 20', kUnknown: 'Noch keine Wiki-Daten',
+        same: 'gleich', noMatch: 'Kein Fahrzeug gefunden.',
+        loadError: msg => `<strong>data.json konnte nicht geladen werden.</strong> ${msg}. Öffne die Seite über einen Webserver, nicht als Datei.`,
+        themeTo: t => `Zu ${t === 'dark' ? 'hellem' : 'dunklem'} Design wechseln`, langTo: 'Language: English',
+      },
+    };
+    // saved choice first, otherwise the browser language
+    let lang = localStorage.getItem('hcr2-lang') || ((navigator.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en');
+    const t = (key, ...args) => { const v = I18N[lang][key] ?? I18N.en[key]; return typeof v === 'function' ? v(...args) : v; };
+    const mapName = m => (lang === 'de' && m.nameDe) || m.name;
+    const mapDesc = m => (lang === 'de' && m.descriptionDe) || m.description;
+    const partName = p => lang === 'de' && p.nameDe && p.nameDe !== p.name ? `${p.nameDe} (${p.name})` : p.name;
+    const partDesc = p => (lang === 'de' && p.descriptionDe) || p.description;
 
-    /* ---- STATUS BANNER ---- */
-    function renderStatus() {
-      statusVehicles.innerHTML = appData.vehicles.map(v => {
-        const done = DONE_VEHICLES.includes(v.id);
-        return `<span class="sveh ${done ? 'done' : 'wip'}"><span class="dot"></span>${v.name}${done ? '' : ' <em style="font-weight:400;opacity:.7">— in progress</em>'}</span>`;
-      }).join('');
+    function applyStaticTexts() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+      const lt = document.querySelector('[data-lang-toggle]');
+      lt.textContent = t('deLabel');
+      lt.setAttribute('aria-label', t('langTo'));
     }
+    function setLang(next) {
+      lang = next;
+      localStorage.setItem('hcr2-lang', lang);
+      applyStaticTexts();
+      if (appData) { renderAll(); showResult(false); }
+      window.dispatchEvent(new Event('langchange'));
+    }
+    document.querySelector('[data-lang-toggle]').addEventListener('click', () => setLang(lang === 'de' ? 'en' : 'de'));
 
-    /* ---- STATS ---- */
-    function renderStats() {
-      const validSetups = appData.setups.filter(s => {
-        const isDone = DONE_VEHICLES.includes(s.vehicleId);
-        return isDone && s.ease !== 'Placeholder build';
+    const byId = (list, id) => list.find(x => x.id === id);
+    const findSetup = (mapId, vehicleId) => appData.setups.find(s => s.mapId === mapId && s.vehicleId === vehicleId);
+    const isDone = v => v.status === 'done';
+
+    /* ---- TABS + URL HASH ---- */
+    // #setups, #maps, #fuel, or #setup/<mapId>/<vehicleId>
+    const TABS = ['setups', 'maps', 'fuel'];
+    function showTab(name, { focus = false } = {}) {
+      TABS.forEach(tab => {
+        const on = tab === name;
+        $('tab-' + tab).setAttribute('aria-selected', on);
+        $('tab-' + tab).tabIndex = on ? 0 : -1;
+        $('panel-' + tab).hidden = !on;
       });
-      document.getElementById('statMaps').textContent = appData.maps.length;
-      document.getElementById('statVehicles').textContent = appData.vehicles.length;
-      document.getElementById('statSetups').textContent = validSetups.length + '+';
+      if (focus) $('tab-' + name).focus();
+    }
+    document.querySelectorAll('[data-tab]').forEach(btn => {
+      btn.addEventListener('click', () => { history.replaceState(null, '', '#' + btn.dataset.tab); showTab(btn.dataset.tab); window.scrollTo({ top: 0 }); });
+      btn.addEventListener('keydown', e => {
+        const i = TABS.indexOf(btn.dataset.tab);
+        const next = e.key === 'ArrowRight' ? TABS[(i + 1) % 3] : e.key === 'ArrowLeft' ? TABS[(i + 2) % 3] : null;
+        if (next) { e.preventDefault(); history.replaceState(null, '', '#' + next); showTab(next, { focus: true }); }
+      });
+    });
+    function applyHash() {
+      const h = decodeURIComponent(location.hash.slice(1));
+      if (h.startsWith('setup/')) {
+        const [, mapId, vehicleId] = h.split('/');
+        if (byId(appData.maps, mapId)) mapSelectEl.value = mapId;
+        if (byId(appData.vehicles, vehicleId)) vehicleSelectEl.value = vehicleId;
+        showTab('setups'); showResult(false);
+        $('setup-tool').scrollIntoView({ block: 'start' });
+        return;
+      }
+      if (h === 'setup-tool') { showTab('setups'); $('setup-tool').scrollIntoView({ behavior: 'smooth' }); return; }
+      showTab(TABS.includes(h) ? h : 'setups');
+    }
+    window.addEventListener('hashchange', applyHash);
+
+    /* ---- STATS + STATUS ---- */
+    function renderStats() {
+      const done = appData.vehicles.filter(isDone);
+      $('statMaps').textContent = appData.maps.length;
+      $('statVehicles').textContent = appData.vehicles.length;
+      $('statSetups').textContent = appData.setups.length;
+      $('progressText').textContent = t('ofTotal', done.length, appData.vehicles.length);
+      const pct = Math.round(done.length / appData.vehicles.length * 100);
+      $('progressBar').firstElementChild.style.width = pct + '%';
+      $('progressBar').setAttribute('aria-valuenow', pct);
+      $('progressBar').setAttribute('aria-valuemin', 0);
+      $('progressBar').setAttribute('aria-valuemax', 100);
+      if (appData.meta?.updated) $('updatedText').textContent = t('updated', appData.meta.updated);
+      $('statusVehicles').innerHTML = appData.vehicles.map(v =>
+        `<span class="sveh ${isDone(v) ? 'done' : 'wip'}"><span class="dot"></span>${esc(v.name)}</span>`).join('');
     }
 
     /* ---- MAP CARDS ---- */
-    function mapTag(name) {
-      const n = name.toLowerCase();
-      if (n.includes('forest') || n.includes('wald')) return 'Grip';
-      if (n.includes('desert') || n.includes('valley') || n.includes('sand')) return 'Momentum';
-      if (n.includes('winter') || n.includes('glacier') || n.includes('raging')) return 'Cold';
-      if (n.includes('beach') || n.includes('reef') || n.includes('bog') || n.includes('water')) return 'Wet';
-      if (n.includes('city') || n.includes('town') || n.includes('intense')) return 'Urban';
-      if (n.includes('mountain') || n.includes('rock') || n.includes('canyon') || n.includes('cave') || n.includes('mine')) return 'Technical';
-      if (n.includes('moon')) return 'Space';
-      if (n.includes('savanna') || n.includes('gloom') || n.includes('mystic')) return 'Exotic';
-      return 'Adventure';
+    function mapCard(map) {
+      const count = appData.setups.filter(s => s.mapId === map.id).length;
+      const chip = NEW_MAPS.includes(map.id) ? `<span class="map-chip new">${t('chipNew')}</span>`
+        : map.type === 'special' ? `<span class="map-chip special">${t('chipSpecial')}</span>`
+        : `<span class="map-chip">${t('chipSetups', count)}</span>`;
+      const other = lang === 'de' ? map.name : map.nameDe;
+      const sub = other && other !== mapName(map) ? `<span class="map-de">${lang === 'de' ? 'EN' : 'DE'}: ${esc(other)}</span>` : '';
+      return `<article class="map-card" role="button" tabindex="0" data-mapid="${esc(map.id)}" aria-label="${esc(t('openInFinder', mapName(map)))}">
+          <div class="map-card-top"><strong>${esc(mapName(map))}</strong>${chip}</div>${sub}
+          <p>${esc(mapDesc(map))}</p>
+        </article>`;
     }
-
     function renderMapCards() {
-      mapCardsEl.innerHTML = appData.maps.map(map => `
-        <article class="map-card" role="button" tabindex="0" data-mapid="${map.id}" aria-label="Select ${map.name}">
-          <div class="map-card-top">
-            <strong>${map.name}</strong>
-            <span class="map-chip">${mapTag(map.name)}</span>
-          </div>
-          <p>${map.description}</p>
-        </article>
-      `).join('');
-
-      mapCardsEl.querySelectorAll('.map-card').forEach(card => {
-        const go = () => {
-          mapSelectEl.value = card.dataset.mapid;
-          document.getElementById('setup-tool').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          showResult();
-        };
+      const normal = appData.maps.filter(m => m.type !== 'special');
+      const special = appData.maps.filter(m => m.type === 'special');
+      $('mapCards').innerHTML =
+        `<h3 class="map-group-title">${t('regularMaps', normal.length)}</h3><div class="map-grid">${normal.map(mapCard).join('')}</div>` +
+        `<h3 class="map-group-title">${t('specialMaps', special.length)}</h3><div class="map-grid">${special.map(mapCard).join('')}</div>`;
+      $('mapCards').querySelectorAll('.map-card').forEach(card => {
+        const go = () => { location.hash = `setup/${card.dataset.mapid}/${vehicleSelectEl.value}`; };
         card.addEventListener('click', go);
         card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
       });
@@ -419,109 +643,165 @@
 
     /* ---- SELECTS ---- */
     function fillSelects() {
-      mapSelectEl.innerHTML = appData.maps.map(m => `<option value="${m.id}">${m.name}</option>`).join('');
-      vehicleSelectEl.innerHTML = appData.vehicles.map(v => {
-        const done = DONE_VEHICLES.includes(v.id);
-        return `<option value="${v.id}">${v.name}${done ? '' : ' (in progress)'}</option>`;
-      }).join('');
+      const keepMap = mapSelectEl.value, keepVehicle = vehicleSelectEl.value;
+      const opt = (id, label) => `<option value="${esc(id)}">${esc(label)}</option>`;
+      const group = (label, items) => `<optgroup label="${esc(label)}">${items.join('')}</optgroup>`;
+      mapSelectEl.innerHTML =
+        group(t('groupRegular'), appData.maps.filter(m => m.type !== 'special').map(m => opt(m.id, mapName(m)))) +
+        group(t('groupSpecial'), appData.maps.filter(m => m.type === 'special').map(m => opt(m.id, mapName(m))));
+      const done = appData.vehicles.filter(isDone), wip = appData.vehicles.filter(v => !isDone(v));
+      vehicleSelectEl.innerHTML =
+        group(t('groupDone'), done.map(v => opt(v.id, v.name))) +
+        group(t('groupWip'), wip.map(v => opt(v.id, v.name)));
+      if (keepMap) mapSelectEl.value = keepMap;
+      if (keepVehicle) vehicleSelectEl.value = keepVehicle;
+    }
+
+    /* ---- FUEL TEXT ---- */
+    function fuelInfo(v) {
+      const f = v.fuel || { kind: 'unknown' };
+      switch (f.kind) {
+        case 'fixed': return { base: f.seconds, best: f.seconds, note: t('kFixed'), kind: 'fixed' };
+        case 'mastery': return { base: f.seconds, best: f.masterySeconds, note: t('kMastery', f.masteryLevel), kind: 'mastery' };
+        case 'upgrade': return { base: f.seconds, best: f.maxSeconds, note: t('kUpgrade'), kind: 'upgrade' };
+        case 'battery': return { base: f.seconds, best: f.maxSeconds, note: t('kBattery'), kind: 'battery' };
+        default: return { base: null, best: null, note: t('kUnknown'), kind: 'unknown' };
+      }
+    }
+    function fuelSentence(v) {
+      const f = fuelInfo(v);
+      if (f.base == null) return t('fuelUnknown', v.name);
+      if (f.kind === 'fixed') return t('fuelFixed', v.name, f.base);
+      if (f.kind === 'mastery') return t('fuelMastery', v.name, f.base, f.best, v.fuel.masteryLevel);
+      return t('fuelUpgrade', v.name, f.base, f.best);
     }
 
     /* ---- SHOW RESULT ---- */
-    function showResult() {
-      const mapId = mapSelectEl.value;
-      const vehicleId = vehicleSelectEl.value;
-      const map = appData.maps.find(m => m.id === mapId);
-      const vehicle = appData.vehicles.find(v => v.id === vehicleId);
-      const entry = appData.setups.find(s => s.mapId === mapId && s.vehicleId === vehicleId);
-      const isWip = !DONE_VEHICLES.includes(vehicleId);
+    function showResult(updateHash = true) {
+      const map = byId(appData.maps, mapSelectEl.value);
+      const vehicle = byId(appData.vehicles, vehicleSelectEl.value);
+      if (!map || !vehicle) return;
+      const entry = findSetup(map.id, vehicle.id);
+      if (updateHash) history.replaceState(null, '', `#setup/${map.id}/${vehicle.id}`);
 
-      emptyState.style.display = 'none';
-      resultContent.style.display = 'block';
-
-      const wipBadge = isWip ? `<span class="badge wip-badge">⚙ In Progress</span>` : `<span class="badge score">✓ Verified Setup</span>`;
-
-      document.getElementById('badges').innerHTML = `
-        <span class="badge">${map ? map.name : mapId}</span>
-        <span class="badge">${vehicle ? vehicle.name : vehicleId}</span>
-        ${wipBadge}
-      `;
-      document.getElementById('resultTitle').textContent = `${map ? map.name : mapId} × ${vehicle ? vehicle.name : vehicleId}`;
-
-      if (isWip) {
-        document.getElementById('wipNotice').innerHTML = `
-          <div class="wip-notice">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            <p><strong>Setup for this vehicle is still being worked on.</strong> The data shown below is a placeholder and may not reflect optimal tuning.</p>
-          </div>`;
-      } else {
-        document.getElementById('wipNotice').innerHTML = '';
-      }
+      $('emptyState').hidden = true;
+      $('resultContent').hidden = false;
+      const state = entry ? `<span class="badge score">${t('recorded')}</span>` : `<span class="badge missing">${t('notRecorded')}</span>`;
+      const special = map.type === 'special' ? `<span class="badge wip-badge">${t('specialMap')}</span>` : '';
+      $('badges').innerHTML = `<span class="badge">${esc(mapName(map))}</span><span class="badge">${esc(vehicle.name)}</span>${special}${state}`;
+      $('resultTitle').textContent = `${mapName(map)} × ${vehicle.name}`;
+      $('tipText').textContent = fuelSentence(vehicle);
+      $('copyState').textContent = '';
 
       if (!entry) {
-        document.getElementById('resultSummary').textContent = 'No setup entry found for this combination in data.json.';
-        document.getElementById('partsGrid').innerHTML = '';
-        document.getElementById('tipText').textContent = 'Add this combination to data.json to see setup details here.';
-        document.getElementById('tipBox').style.display = 'flex';
+        $('resultSummary').textContent = isDone(vehicle) ? t('noSetupDone', vehicle.name, mapName(map)) : t('noSetupWip', vehicle.name);
+        $('partsGrid').innerHTML = '';
         return;
       }
-
-      document.getElementById('resultSummary').textContent = entry.summary || '';
-      document.getElementById('partsGrid').innerHTML = (entry.parts || []).map((part, i) => `
-        <article class="part-card">
-          <div class="part-name"><span class="part-index">${i + 1}</span>${part.name}</div>
-          <p class="part-reason">${part.reason}</p>
-        </article>
-      `).join('');
-      document.getElementById('tipText').textContent = entry.tip || '';
-      document.getElementById('tipBox').style.display = entry.tip ? 'flex' : 'none';
+      const label = entry.name === 'Kangaroo' ? t('kangarooSetup') : entry.name ? `${entry.name} setup` : t('setupWord');
+      $('resultSummary').textContent = t('setupFor', label, vehicle.name, mapName(map)) + (entry.note ? ' ' + entry.note : '');
+      $('partsGrid').innerHTML = entry.parts.map((name, i) => {
+        const p = appData.parts.find(x => x.name === name) || { name, description: '', rarity: '' };
+        return `<article class="part-card">
+            <div class="part-name"><span class="part-index">${i + 1}</span>${esc(partName(p))}</div>
+            <p class="part-reason">${esc(partDesc(p))}${p.rarity ? ` (${esc(lang === 'de' ? ({Common:'Gewöhnlich',Rare:'Selten',Epic:'Episch',Legendary:'Legendär',Mythic:'Mythisch'}[p.rarity] || p.rarity) : p.rarity)})` : ''}</p>
+          </article>`;
+      }).join('');
     }
-
-    document.getElementById('showBtn').addEventListener('click', showResult);
-    document.getElementById('randomBtn').addEventListener('click', () => {
-      const m = appData.maps[Math.floor(Math.random() * appData.maps.length)];
-      const v = appData.vehicles[Math.floor(Math.random() * appData.vehicles.length)];
-      mapSelectEl.value = m.id;
-      vehicleSelectEl.value = v.id;
-      showResult();
+    mapSelectEl.addEventListener('change', () => showResult());
+    vehicleSelectEl.addEventListener('change', () => showResult());
+    $('randomBtn').addEventListener('click', () => {
+      const s = appData.setups[Math.floor(Math.random() * appData.setups.length)];
+      mapSelectEl.value = s.mapId; vehicleSelectEl.value = s.vehicleId; showResult();
+    });
+    $('copyLink').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); $('copyState').textContent = t('copied'); }
+      catch { $('copyState').textContent = location.href; }
     });
 
-    /* ---- THEME TOGGLE ---- */
+    /* ---- FUEL TABLE ---- */
+    let fuelSort = { key: 'base', dir: -1 };
+    function renderFuel() {
+      const q = $('fuelSearch').value.trim().toLowerCase();
+      const filter = $('fuelFilter').value;
+      const max = Math.max(...appData.vehicles.map(v => fuelInfo(v).best || 0));
+      let rows = appData.vehicles.map(v => {
+        const f = fuelInfo(v);
+        return { v, ...f, gain: f.base == null ? null : +(f.best - f.base).toFixed(1) };
+      }).filter(r => r.v.name.toLowerCase().includes(q))
+        .filter(r => filter === 'all' || (filter === 'mastery' && r.kind === 'mastery')
+          || (filter === 'upgrade' && (r.kind === 'upgrade' || r.kind === 'battery')) || (filter === 'done' && isDone(r.v)));
+      const { key, dir } = fuelSort;
+      rows.sort((a, b) => {
+        if (key === 'name') return dir * a.v.name.localeCompare(b.v.name);
+        const x = a[key] ?? -1, y = b[key] ?? -1;
+        return dir * (x - y) || a.v.name.localeCompare(b.v.name);
+      });
+      const num = n => lang === 'de' ? String(n).replace('.', ',') : String(n);
+      $('fuelBody').innerHTML = rows.length ? rows.map(r => {
+        const sec = s => s == null ? '–' : `${num(s)} s <small>(${Math.round(s * 5)})</small>`;
+        const bar = r.base == null ? '' : `<div class="fuel-bar" aria-hidden="true"><span class="extra" style="width:${r.best / max * 100}%"></span><span class="base" style="width:${r.base / max * 100}%"></span></div>`;
+        return `<tr>
+            <th scope="row">${esc(r.v.name)}</th>
+            <td class="num">${sec(r.base)}</td>
+            <td class="num">${r.kind === 'fixed' ? `<small>${t('same')}</small>` : sec(r.best)}</td>
+            <td class="num">${r.gain ? `<span class="gain">+${num(r.gain)} s</span>` : '–'}</td>
+            <td><span class="kind ${r.kind}">${esc(r.note)}</span></td>
+            <td>${bar}</td>
+          </tr>`;
+      }).join('') : `<tr><td colspan="6">${t('noMatch')}</td></tr>`;
+      document.querySelectorAll('th[data-sort]').forEach(th => {
+        th.setAttribute('aria-sort', th.dataset.sort === key ? (dir === 1 ? 'ascending' : 'descending') : 'none');
+      });
+    }
+    document.querySelectorAll('th[data-sort] button').forEach(btn => btn.addEventListener('click', () => {
+      const key = btn.parentElement.dataset.sort;
+      fuelSort = { key, dir: fuelSort.key === key ? -fuelSort.dir : (key === 'name' ? 1 : -1) };
+      renderFuel();
+    }));
+    $('fuelSearch').addEventListener('input', renderFuel);
+    $('fuelFilter').addEventListener('change', renderFuel);
+
+    /* ---- THEME (remembers choice, follows the system by default) ---- */
     (function () {
       const toggle = document.querySelector('[data-theme-toggle]');
       const root = document.documentElement;
-      let theme = 'dark';
-      root.setAttribute('data-theme', theme);
-      function setIcon() {
-        toggle.innerHTML = theme === 'dark'
-          ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-          : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-        toggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
-      }
-      setIcon();
-      toggle.addEventListener('click', () => {
-        theme = theme === 'dark' ? 'light' : 'dark';
+      const saved = localStorage.getItem('hcr2-theme');
+      let theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      const sun = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>';
+      const moon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+      function apply() {
         root.setAttribute('data-theme', theme);
-        setIcon();
-      });
+        toggle.innerHTML = theme === 'dark' ? sun : moon;
+        toggle.setAttribute('aria-label', t('themeTo', theme));
+      }
+      apply();
+      window.addEventListener('langchange', apply);
+      toggle.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; localStorage.setItem('hcr2-theme', theme); apply(); });
     })();
 
     /* ---- LOAD DATA ---- */
-    async function loadData() {
-      const res = await fetch('./data.json');
-      appData = await res.json();
+    function renderAll() {
       fillSelects();
       renderMapCards();
       renderStats();
-      renderStatus();
+      renderFuel();
+    }
+    async function loadData() {
+      const res = await fetch('./data.json', { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      appData = await res.json();
+      renderAll();
+      applyHash();
+      if (!location.hash.startsWith('#setup/')) showResult(false);
     }
 
+    applyStaticTexts();
+    showTab('setups');
     loadData().catch(err => {
-      document.getElementById('resultTitle').textContent = 'data.json could not be loaded';
-      document.getElementById('resultSummary').textContent = 'Make sure data.json is in the same folder as index.html.';
-      emptyState.style.display = 'none';
-      resultContent.style.display = 'block';
-      document.getElementById('partsGrid').innerHTML = `<article class="part-card"><div class="part-name"><span class="part-index">!</span>Error</div><p class="part-reason">${err.message}</p></article>`;
+      $('emptyState').innerHTML = `<p>${t('loadError', esc(err.message))}</p>`;
     });
   </script>
+
 </body>
 </html>
