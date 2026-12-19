@@ -551,7 +551,7 @@
         recorded: '✓ Recorded setup', notRecorded: 'Not recorded yet', specialMap: 'Special map',
         noSetupDone: (v, m) => `No setup for ${v} on ${m} yet.`, noSetupWip: v => `Setups for ${v} are still being worked on.`,
         setupFor: (label, v, m) => `${label} for ${v} on ${m}.`, setupWord: 'Setup', kangarooSetup: 'Kangaroo setup',
-        easierTitle: 'Easier variant', communityTitle: 'World-record setup from the community', confirmedBy: s => `Matches the world-record setup (${s}).`,
+        easierTitle: 'Easier variant', altTitle: 'Alternative', communityTitle: 'World-record setup from the community', confirmedBy: s => `Matches the world-record setup (${s}).`,
         sourceLabel: 'Source:', unsure: 'Unconfirmed',
         fuelFixed: (v, s) => `${v}: a full tank lasts ${s} s.`,
         fuelMastery: (v, s, m, l) => `${v}: ${s} s per tank, ${m} s with the Mega Tank mastery (mastery ${l}).`,
@@ -603,7 +603,7 @@
         recorded: '✓ Setup vorhanden', notRecorded: 'Noch nicht erfasst', specialMap: 'Spezialkarte',
         noSetupDone: (v, m) => `Für ${v} auf ${m} gibt es noch kein Setup.`, noSetupWip: v => `Die Setups für ${v} sind noch in Arbeit.`,
         setupFor: (label, v, m) => `${label} für ${v} auf ${m}.`, setupWord: 'Setup', kangarooSetup: 'Kangaroo-Setup',
-        easierTitle: 'Einfachere Variante', communityTitle: 'Weltrekord-Setup aus der Community', confirmedBy: s => `Stimmt mit dem Weltrekord-Setup überein (${s}).`,
+        easierTitle: 'Einfachere Variante', altTitle: 'Alternative', communityTitle: 'Weltrekord-Setup aus der Community', confirmedBy: s => `Stimmt mit dem Weltrekord-Setup überein (${s}).`,
         sourceLabel: 'Quelle:', unsure: 'Unsicher',
         fuelFixed: (v, s) => `${v}: Ein voller Tank hält ${s} s.`,
         fuelMastery: (v, s, m, l) => `${v}: ${s} s pro Tank, ${m} s mit der Mastery „Mega Tank“ (Mastery ${l}).`,
@@ -807,6 +807,7 @@
       const variant = (title, v) => `<div class="variant"><strong>${esc(title)}</strong><div class="chips">${chips(v.parts)}</div>${noteText(v) ? `<p>${esc(noteText(v))}</p>` : ''}</div>`;
       let html = '';
       if (entry.easier) html += variant(t('easierTitle'), entry.easier);
+      if (entry.alternative) html += variant(t('altTitle'), entry.alternative);
       if (entry.community) html += variant(t('communityTitle'), entry.community);
       const src = [];
       if (entry.src) src.push(srcLink(entry.src));

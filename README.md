@@ -50,7 +50,7 @@ Du bearbeitest nur `docs/data.json`. Jede Zeile ist ein Eintrag:
 {"mapId": "forest", "vehicleId": "offroader", "parts": ["Magnet", "Wings", "Nitro"]}
 ```
 
-- Optionale Felder pro Setup: `src` (Quelle, Schlüssel aus `setupSources`), `note`/`noteDe` (Hinweis EN/DE), `easier` (einfachere Variante), `community` (abweichendes Weltrekord-Setup zu deinem eigenen), `confirmedBy` (Quelle bestätigt dein Setup), `unsure: true` (unsicherer Eintrag, wird markiert).
+- Optionale Felder pro Setup: `src` (Quelle, Schlüssel aus `setupSources`), `note`/`noteDe` (Hinweis EN/DE), `easier` (einfachere Variante), `alternative` (gleichwertige Alternative), `community` (abweichendes Weltrekord-Setup zu deinem eigenen), `confirmedBy` (Quelle bestätigt dein Setup), `unsure: true` (unsicherer Eintrag, wird markiert).
 - Die meisten Setups (`"src": "zorro"`) stammen aus Zorros Adventure-Setup-Discord über https://reference.hcr2info.com/adventure-setups/ (Weltrekord-Setups, Stand Juni 2024, pro Fahrzeug teils später aktualisiert). Deine eigenen Setups (`"src": "notes"`) haben Vorrang.
 - Neues Setup: eine Zeile in `setups` ergänzen. Die `mapId` muss in `maps` stehen, die `vehicleId` in `vehicles`, die Teile in `parts`.
 - Fahrzeug fertig: bei dem Fahrzeug `"status": "done"` setzen (sonst `"wip"`).
