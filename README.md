@@ -1,47 +1,67 @@
 # HCR2 Setup Demo – GitHub Pages Grundstruktur
 
-Diese Struktur ist für **GitHub Pages** vorbereitet. GitHub Pages kann statische Dateien direkt aus einem Repository veröffentlichen, und als Quelle kann dabei die **Root** oder ein **`/docs`-Ordner** verwendet werden. [web:84][web:100]
+Diese Struktur ist für **GitHub Pages** vorbereitet. GitHub Pages kann statische Dateien direkt aus einem Repository veröffentlichen, und als Quelle kann dabei die **Root** oder ein **`/docs`-Ordner** verwendet werden.
 
 https://johannes-auer.github.io/hcr2-adventure-guide/
 
 ## Ordnerstruktur
 
 ```text
-hcr2-github-structure/
+hcr2-adventure-guide/
 ├─ README.md
-├─ docs/
-│  ├─ index.html
-│  └─ data.json
-└─ assets/
+├─ docs/                  ← wird von GitHub Pages veröffentlicht
+│  ├─ index.html          ← Website (Reiter: Setups, Maps, Fuel)
+│  └─ data.json           ← Maps, Fahrzeuge, Tuning-Teile, Setups, Sprit
+├─ scripts/
+│  └─ validate_data.py    ← prüft data.json auf Fehler
+└─ .github/workflows/
+   └─ validate-data.yml   ← führt die Prüfung bei jedem Push aus
 ```
 
 ## Warum `docs/`?
 
-GitHub Pages unterstützt bei Projekt-Repositories das Veröffentlichen aus dem Repository-Root oder aus einem **`/docs`-Ordner** auf dem gewählten Branch. Das ist praktisch, weil du später im gleichen Repository auch Notizen, Quellen oder Arbeitsdateien ablegen kannst, ohne dass alles direkt öffentlich als Website ausgeliefert wird. [web:100][web:104]
+GitHub Pages unterstützt bei Projekt-Repositories das Veröffentlichen aus dem Repository-Root oder aus einem **`/docs`-Ordner** auf dem gewählten Branch. Das ist praktisch, weil du später im gleichen Repository auch Notizen, Quellen oder Arbeitsdateien ablegen kannst, ohne dass alles direkt öffentlich als Website ausgeliefert wird.
 
 ## Was liegt wo?
 
 - `docs/index.html` → deine eigentliche Website
 - `docs/data.json` → deine Maps, Fahrzeuge und Setups
-- `assets/` → später Bilder, Icons oder Screenshots
+- `scripts/validate_data.py` → prüft, ob alle Map- und Fahrzeug-IDs existieren, keine Kombination doppelt ist und jedes Tuning-Teil auf dem Fahrzeug erlaubt ist
 - `README.md` → Erklärung für dich oder andere Mitwirkende
 
-Die Website lädt die JSON-Datei mit `fetch('./data.json')`, deshalb liegen `index.html` und `data.json` im selben veröffentlichten Ordner. [web:92]
+Die Website lädt die JSON-Datei mit `fetch('./data.json')`, deshalb liegen `index.html` und `data.json` im selben veröffentlichten Ordner.
 
 ## So gehst du auf GitHub vor
 
 1. Erstelle ein neues **öffentliches Repository** auf GitHub.
 2. Lade den Inhalt dieses Ordners hoch.
 3. Öffne auf GitHub **Settings → Pages**.
-4. Wähle bei **Build and deployment** als Source: **Deploy from a branch**. [web:100]
+4. Wähle bei **Build and deployment** als Source: **Deploy from a branch**.
 5. Wähle deinen Branch, meist **main**.
-6. Wähle als Folder **/docs**. GitHub Pages veröffentlicht dann genau diesen Ordner. [web:100][web:104]
+6. Wähle als Folder **/docs**. GitHub Pages veröffentlicht dann genau diesen Ordner.
 7. Nach kurzer Zeit bekommst du eine URL im Stil:
-   `https://DEINNAME.github.io/REPO-NAME/` [web:105]
+   `https://DEINNAME.github.io/REPO-NAME/`
 
 ## So pflegst du später neue Daten
 
-Wenn du eine neue Map oder ein neues Fahrzeug hinzufügen willst, bearbeitest du in der Regel nur `docs/data.json`. Die HTML-Datei bleibt fast gleich, solange die Datenstruktur gleich bleibt.
+Du bearbeitest nur `docs/data.json`. Jede Zeile ist ein Eintrag:
+
+```json
+{"mapId": "forest", "vehicleId": "offroader", "parts": ["Magnet", "Wings", "Nitro"]}
+```
+
+- Neues Setup: eine Zeile in `setups` ergänzen. Die `mapId` muss in `maps` stehen, die `vehicleId` in `vehicles`, die Teile in `parts`.
+- Fahrzeug fertig: bei dem Fahrzeug `"status": "done"` setzen (sonst `"wip"`).
+- Neue Map: Eintrag in `maps` mit `"type": "normal"` oder `"special"`.
+- Sprit: Feld `fuel` beim Fahrzeug (`fixed`, `mastery`, `upgrade`, `battery` oder `unknown`).
+
+Danach prüfen:
+
+```bash
+python3 scripts/validate_data.py
+```
+
+Auf GitHub läuft die Prüfung automatisch bei jedem Push (Reiter **Actions**).
 
 ## Lokal testen
 
@@ -116,4 +136,4 @@ rock bouncer -> canyon -> kangoroo
 rock bouncer ->finstere stadt -> wings, jump shocks, wheelie boost
 rock bouncer -> moon -> kangoroo
 
-GitHub Pages ist ein **Static Site Hosting Service** für HTML-, CSS- und JavaScript-Dateien direkt aus einem GitHub-Repository. Für dein Projekt ist das ideal, weil du keine Datenbank und keinen Server brauchst, solange deine Inhalte in `data.json` liegen. [web:105][web:84]
+GitHub Pages ist ein **Static Site Hosting Service** für HTML-, CSS- und JavaScript-Dateien direkt aus einem GitHub-Repository. Für dein Projekt ist das ideal, weil du keine Datenbank und keinen Server brauchst, solange deine Inhalte in `data.json` liegen.
