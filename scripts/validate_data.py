@@ -60,7 +60,7 @@ for i, s in enumerate(data["setups"]):
         errors.append(f"{where}: duplicate map/vehicle pair")
     pairs.add(key)
     check_parts(s.get("parts", []), s.get("vehicleId"), where)
-    for extra in ("easier", "community"):
+    for extra in ("easier", "alternative", "community"):
         if extra in s:
             check_parts(s[extra].get("parts", []), s.get("vehicleId"), f"{where} [{extra}]")
     if "src" in s and s["src"] not in sources:
