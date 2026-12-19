@@ -35,6 +35,19 @@ for v in data["vehicles"]:
         if p not in part_names:
             errors.append(f"vehicle '{v['id']}': unknown part '{p}' in unavailableParts")
 
+sources = set(data.get("setupSources", {}))
+
+def check_parts(parts, vehicle_id, where):
+    if not 1 <= len(parts) <= 4:
+        errors.append(f"{where}: needs 1 to 4 parts")
+    if len(set(parts)) != len(parts):
+        errors.append(f"{where}: same part listed twice")
+    for p in parts:
+        if p not in part_names:
+            errors.append(f"{where}: unknown part '{p}'")
+        elif p in blocked.get(vehicle_id, set()):
+            errors.append(f"{where}: '{p}' cannot be equipped on this vehicle")
+
 pairs = set()
 for i, s in enumerate(data["setups"]):
     where = f"setup #{i + 1} ({s.get('mapId')} / {s.get('vehicleId')})"
@@ -46,16 +59,14 @@ for i, s in enumerate(data["setups"]):
     if key in pairs:
         errors.append(f"{where}: duplicate map/vehicle pair")
     pairs.add(key)
-    parts = s.get("parts", [])
-    if not 1 <= len(parts) <= 4:
-        errors.append(f"{where}: needs 1 to 4 parts")
-    if len(set(parts)) != len(parts):
-        errors.append(f"{where}: same part listed twice")
-    for p in parts:
-        if p not in part_names:
-            errors.append(f"{where}: unknown part '{p}'")
-        elif p in blocked.get(s.get("vehicleId"), set()):
-            errors.append(f"{where}: '{p}' cannot be equipped on this vehicle")
+    check_parts(s.get("parts", []), s.get("vehicleId"), where)
+    for extra in ("easier", "community"):
+        if extra in s:
+            check_parts(s[extra].get("parts", []), s.get("vehicleId"), f"{where} [{extra}]")
+    if "src" in s and s["src"] not in sources:
+        errors.append(f"{where}: source '{s['src']}' not in 'setupSources'")
+    if ("note" in s) != ("noteDe" in s):
+        errors.append(f"{where}: 'note' and 'noteDe' must come together")
 
 if errors:
     print(f"{len(errors)} problem(s) in {path}:")
