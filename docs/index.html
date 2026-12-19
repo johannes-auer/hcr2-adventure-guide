@@ -191,7 +191,7 @@
 
     /* TABS */
     .tabs{display:flex;gap:.35rem;padding:.3rem;border-radius:var(--radius-full);background:color-mix(in srgb,var(--color-surface) 88%, transparent);border:1px solid color-mix(in srgb,var(--color-text) 10%, transparent)}
-    .tab{min-height:36px;padding:.45rem .95rem;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:700;color:var(--color-text-muted);transition:background var(--transition),color var(--transition)}
+    .tab{min-height:36px;padding:.45rem .85rem;white-space:nowrap;border-radius:var(--radius-full);font-size:var(--text-sm);font-weight:700;color:var(--color-text-muted);transition:background var(--transition),color var(--transition)}
     .tab:hover{color:var(--color-text)}
     .tab[aria-selected="true"]{background:var(--color-primary);color:var(--color-text-inverse)}
     [hidden]{display:none!important}
@@ -246,6 +246,22 @@
     .fuel-legend i{display:inline-block;width:12px;height:8px;border-radius:4px;margin-right:.35rem;vertical-align:middle}
     .source-note{font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-4)}
     .source-note a{color:var(--color-primary);text-decoration:underline}
+    /* TUNING PARTS */
+    .info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:.9rem;margin-bottom:var(--space-6)}
+    .info-box{padding:1rem 1.1rem;border-radius:var(--radius-lg);background:var(--color-surface);border:1px solid color-mix(in srgb,var(--color-text) 8%, transparent);font-size:var(--text-sm)}
+    .info-box p{color:var(--color-text-muted);margin-top:.35rem}
+    .info-box.mythic{border-color:color-mix(in srgb,#b45cd6 40%, transparent);background:color-mix(in srgb,#b45cd6 8%, var(--color-surface))}
+    .part-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:.9rem}
+    .tpart{background:var(--color-surface);border:1px solid color-mix(in srgb,var(--color-text) 8%, transparent);border-left:4px solid var(--rc);box-shadow:var(--shadow-sm);border-radius:var(--radius-lg);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.45rem}
+    .tpart-top{display:flex;justify-content:space-between;gap:.5rem;align-items:start}
+    .tpart-top strong{font-family:var(--font-display);font-size:1rem}
+    .tpart-top small{display:block;color:var(--color-text-faint);font-size:var(--text-xs)}
+    .rarity{font-size:var(--text-xs);font-weight:800;padding:.25rem .6rem;border-radius:999px;color:var(--rc);background:color-mix(in srgb,var(--rc) 14%, transparent);white-space:nowrap}
+    .tpart p{margin:0;font-size:var(--text-sm)}
+    .tpart .meta{color:var(--color-text-muted)}
+    .tpart .meta b{color:var(--color-text)}
+    .tpart .used{font-size:var(--text-xs);color:var(--color-text-faint)}
+    .r-Common{--rc:#8a8f98}.r-Rare{--rc:#3b82c4}.r-Epic{--rc:#8b5cf6}.r-Legendary{--rc:#d4a017}.r-Mythic{--rc:#d6458f}
     @media(max-width:720px){.nav{flex-wrap:wrap}.tabs{order:3;width:100%;justify-content:space-between}.tab{flex:1;padding-inline:.4rem}}
   </style>
 </head>
@@ -269,6 +285,7 @@
         <button class="tab" role="tab" id="tab-setups" aria-controls="panel-setups" data-tab="setups" type="button" data-i18n="tabSetups">Setups</button>
         <button class="tab" role="tab" id="tab-maps" aria-controls="panel-maps" data-tab="maps" type="button" data-i18n="tabMaps">Maps</button>
         <button class="tab" role="tab" id="tab-fuel" aria-controls="panel-fuel" data-tab="fuel" type="button" data-i18n="tabFuel">Fuel</button>
+        <button class="tab" role="tab" id="tab-parts" aria-controls="panel-parts" data-tab="parts" type="button" data-i18n="tabParts">Tuning Parts</button>
       </div>
       <div class="nav-actions">
         <button class="lang-toggle" type="button" data-lang-toggle aria-label="Sprache: Deutsch">DE</button>
@@ -430,6 +447,38 @@
       </p>
     </section>
 
+    <!-- TUNING PARTS TAB -->
+    <section id="panel-parts" role="tabpanel" aria-labelledby="tab-parts" class="section container" hidden>
+      <div class="section-hd">
+        <h2 data-i18n="partsTitle">Tuning Parts</h2>
+        <p data-i18n="partsDesc">All tuning parts with a short description, how they trigger and what they are good for in Adventure.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-box"><strong data-i18n="infoKangarooT">Kangaroo setup</strong><p data-i18n="infoKangaroo">Wings + Jump Shocks + Landing Boost. You keep hopping and get a boost on every perfect landing, so you can go far even with an empty tank.</p></div>
+        <div class="info-box"><strong data-i18n="infoSlotsT">Slots and mastery</strong><p data-i18n="infoSlots">Every vehicle starts with 1 slot. Slots 2 and 3 open at vehicle power 36 and 106. The 4th slot comes with the vehicle's 4th mastery (Havoc has only 3 slots). Mastery itself gives vehicle buffs like Mega Tank, see the Fuel tab.</p></div>
+        <div class="info-box mythic"><strong data-i18n="infoMythicT">New: Mythic parts</strong><p data-i18n="infoMythic">Amplifier and Echo came with update 1.73. Since update 1.76 you get them from the Fuse-O-Matic: fuse 10 Legendary parts into 1 random Mythic part. It needs Legendary rank.</p></div>
+      </div>
+      <div class="fuel-tools">
+        <div class="field">
+          <label for="partSearch" data-i18n="searchPart">Search part</label>
+          <input type="search" id="partSearch" autocomplete="off" placeholder="e.g. Wings" data-i18n-placeholder="partPh">
+        </div>
+        <div class="field">
+          <label for="partFilter" data-i18n="rarityLabel">Rarity</label>
+          <select id="partFilter">
+            <option value="all" data-i18n="rAll">All rarities</option>
+            <option value="Common" data-i18n="rCommon">Common</option>
+            <option value="Rare" data-i18n="rRare">Rare</option>
+            <option value="Epic" data-i18n="rEpic">Epic</option>
+            <option value="Legendary" data-i18n="rLegendary">Legendary</option>
+            <option value="Mythic" data-i18n="rMythic">Mythic</option>
+          </select>
+        </div>
+      </div>
+      <div class="part-list" id="partList"></div>
+      <p class="source-note" data-i18n-html="partsSource"></p>
+    </section>
+
   </main>
 
   <footer>
@@ -454,7 +503,16 @@
     const I18N = {
       en: {
         skip: 'Skip to content', tagline: 'Setup finder for adventure runs',
-        tabSetups: 'Setups', tabMaps: 'Maps', tabFuel: 'Fuel',
+        tabSetups: 'Setups', tabMaps: 'Maps', tabFuel: 'Fuel', tabParts: 'Tuning Parts',
+        partsTitle: 'Tuning Parts', partsDesc: 'All tuning parts with a short description, how they trigger and what they are good for in Adventure.',
+        infoKangarooT: 'Kangaroo setup', infoKangaroo: 'Wings + Jump Shocks + Landing Boost. You keep hopping and get a boost on every perfect landing, so you can go far even with an empty tank.',
+        infoSlotsT: 'Slots and mastery', infoSlots: "Every vehicle starts with 1 slot. Slots 2 and 3 open at vehicle power 36 and 106. The 4th slot comes with the vehicle's 4th mastery (Havoc has only 3 slots). Mastery itself gives vehicle buffs like Mega Tank, see the Fuel tab.",
+        infoMythicT: 'New: Mythic parts', infoMythic: 'Amplifier and Echo came with update 1.73. Since update 1.76 you get them from the Fuse-O-Matic: fuse 10 Legendary parts into 1 random Mythic part. It needs Legendary rank.',
+        searchPart: 'Search part', partPh: 'e.g. Wings', rarityLabel: 'Rarity',
+        rAll: 'All rarities', rCommon: 'Common', rRare: 'Rare', rEpic: 'Epic', rLegendary: 'Legendary', rMythic: 'Mythic',
+        activation: 'Activation', adventureTip: 'Adventure', usedIn: n => n ? `Used in ${n} recorded setup${n === 1 ? '' : 's'}` : 'Not used in any recorded setup yet',
+        notOn: list => `Not available on, among others: ${list}`, noPart: 'No part matches.',
+        partsSource: 'Sources: <a href="https://hillclimbracing2.fandom.com/wiki/Tuning_Parts" rel="noopener">HCR2 wiki, Tuning Parts</a>, <a href="https://fingersoft.com/news/2026/05/26/patch-notes-hcr2-v1-73-0/" rel="noopener">patch notes 1.73</a> and <a href="https://fingersoft.com/news/2026/10/29/hcr2-10th-anniversary-patch-notes-1-76-0/" rel="noopener">1.76</a>.',
         eyebrow: 'Hill Climb Racing 2 · Adventure',
         heroTitle: 'Find the right setup for your 10k run.',
         heroDesc: 'Pick a map and a vehicle and get the tuning parts that worked in practice. Setups come from real runs. Maps, vehicles, tuning parts and fuel values are checked against the HCR2 wiki.',
@@ -494,7 +552,16 @@
       },
       de: {
         skip: 'Zum Inhalt springen', tagline: 'Setup-Finder für Abenteuer-Läufe',
-        tabSetups: 'Setups', tabMaps: 'Karten', tabFuel: 'Sprit',
+        tabSetups: 'Setups', tabMaps: 'Karten', tabFuel: 'Sprit', tabParts: 'Tuningteile',
+        partsTitle: 'Tuningteile', partsDesc: 'Alle Tuningteile mit kurzer Beschreibung, wie sie ausgelöst werden und wofür sie im Abenteuer taugen.',
+        infoKangarooT: 'Kangaroo-Setup', infoKangaroo: 'Flügel + Sprungschocks + Lande-Boost. Du hüpfst ständig und bekommst bei jeder perfekten Landung Schub, so kommst du auch mit leerem Tank weit.',
+        infoSlotsT: 'Slots und Mastery', infoSlots: 'Jedes Fahrzeug startet mit 1 Slot. Slot 2 und 3 gibt es ab Fahrzeugleistung 36 und 106. Den 4. Slot schaltet die 4. Mastery des Fahrzeugs frei (Havoc hat nur 3 Slots). Die Mastery selbst bringt Fahrzeug-Boni wie Mega Tank, siehe Reiter Sprit.',
+        infoMythicT: 'Neu: Mythische Teile', infoMythic: 'Amplifier und Echo kamen mit Update 1.73. Seit Update 1.76 bekommst du sie über den Fuse-O-Matic: 10 legendäre Teile zu 1 zufälligen mythischen Teil verschmelzen. Dafür brauchst du den Rang Legendär.',
+        searchPart: 'Teil suchen', partPh: 'z. B. Flügel', rarityLabel: 'Seltenheit',
+        rAll: 'Alle Seltenheiten', rCommon: 'Gewöhnlich', rRare: 'Selten', rEpic: 'Episch', rLegendary: 'Legendär', rMythic: 'Mythisch',
+        activation: 'Auslösen', adventureTip: 'Abenteuer', usedIn: n => n ? `In ${n} erfassten Setup${n === 1 ? '' : 's'} genutzt` : 'Noch in keinem erfassten Setup genutzt',
+        notOn: list => `Nicht verfügbar u. a. für: ${list}`, noPart: 'Kein Teil gefunden.',
+        partsSource: 'Quellen: <a href="https://hillclimbracing2.fandom.com/wiki/Tuning_Parts" rel="noopener">HCR2-Wiki, Tuning Parts</a>, <a href="https://fingersoft.com/news/2026/05/26/patch-notes-hcr2-v1-73-0/" rel="noopener">Patch Notes 1.73</a> und <a href="https://fingersoft.com/news/2026/10/29/hcr2-10th-anniversary-patch-notes-1-76-0/" rel="noopener">1.76</a>.',
         eyebrow: 'Hill Climb Racing 2 · Abenteuer',
         heroTitle: 'Finde das richtige Setup für deinen 10k-Lauf.',
         heroDesc: 'Wähle Karte und Fahrzeug und sieh, welche Tuning-Teile sich in der Praxis bewährt haben. Die Setups stammen aus echten Läufen. Karten, Fahrzeuge, Tuning-Teile und Spritwerte sind mit dem HCR2-Wiki abgeglichen.',
@@ -565,7 +632,7 @@
 
     /* ---- TABS + URL HASH ---- */
     // #setups, #maps, #fuel, or #setup/<mapId>/<vehicleId>
-    const TABS = ['setups', 'maps', 'fuel'];
+    const TABS = ['setups', 'maps', 'fuel', 'parts'];
     function showTab(name, { focus = false } = {}) {
       TABS.forEach(tab => {
         const on = tab === name;
@@ -579,7 +646,7 @@
       btn.addEventListener('click', () => { history.replaceState(null, '', '#' + btn.dataset.tab); showTab(btn.dataset.tab); window.scrollTo({ top: 0 }); });
       btn.addEventListener('keydown', e => {
         const i = TABS.indexOf(btn.dataset.tab);
-        const next = e.key === 'ArrowRight' ? TABS[(i + 1) % 3] : e.key === 'ArrowLeft' ? TABS[(i + 2) % 3] : null;
+        const next = e.key === 'ArrowRight' ? TABS[(i + 1) % TABS.length] : e.key === 'ArrowLeft' ? TABS[(i + TABS.length - 1) % TABS.length] : null;
         if (next) { e.preventDefault(); history.replaceState(null, '', '#' + next); showTab(next, { focus: true }); }
       });
     });
@@ -762,6 +829,31 @@
     $('fuelSearch').addEventListener('input', renderFuel);
     $('fuelFilter').addEventListener('change', renderFuel);
 
+    /* ---- TUNING PARTS ---- */
+    function renderParts() {
+      const q = $('partSearch').value.trim().toLowerCase();
+      const filter = $('partFilter').value;
+      const list = appData.parts.filter(p => (filter === 'all' || p.rarity === filter)
+        && [p.name, p.nameDe].some(n => (n || '').toLowerCase().includes(q)));
+      $('partList').innerHTML = list.length ? list.map(p => {
+        const used = appData.setups.filter(s => s.parts.includes(p.name)).length;
+        const blocked = appData.vehicles.filter(v => (v.unavailableParts || []).includes(p.name)).map(v => v.name);
+        const de = lang === 'de';
+        const title = de && p.nameDe ? p.nameDe : p.name;
+        const sub = de && p.nameDe && p.nameDe !== p.name ? `<small>${esc(p.name)}</small>` : (!de && p.nameDe && p.nameDe !== p.name ? `<small>DE: ${esc(p.nameDe)}</small>` : '');
+        return `<article class="tpart r-${esc(p.rarity)}">
+            <div class="tpart-top"><div><strong>${esc(title)}</strong>${sub}</div><span class="rarity">${esc(t('r' + p.rarity))}</span></div>
+            <p>${esc(de ? p.descriptionDe : p.description)}</p>
+            <p class="meta"><b>${t('activation')}:</b> ${esc(de ? p.activationDe : p.activation)}</p>
+            <p class="meta"><b>${t('adventureTip')}:</b> ${esc(de ? p.tipDe : p.tip)}</p>
+            ${blocked.length ? `<p class="used">${esc(t('notOn', blocked.join(', ')))}</p>` : ''}
+            <p class="used">${esc(t('usedIn', used))}</p>
+          </article>`;
+      }).join('') : `<p>${t('noPart')}</p>`;
+    }
+    $('partSearch').addEventListener('input', renderParts);
+    $('partFilter').addEventListener('change', renderParts);
+
     /* ---- THEME (remembers choice, follows the system by default) ---- */
     (function () {
       const toggle = document.querySelector('[data-theme-toggle]');
@@ -786,6 +878,7 @@
       renderMapCards();
       renderStats();
       renderFuel();
+      renderParts();
     }
     async function loadData() {
       const res = await fetch('./data.json', { cache: 'no-cache' });
